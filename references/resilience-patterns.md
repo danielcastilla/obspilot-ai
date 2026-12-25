@@ -1,2 +1,4 @@
 # Resilience patterns
 Retry candidates: repeated operation under same parent and trace; confirm with attempt attributes or logs. Retry storm requires rate amplification versus baseline. Timeout: explicit deadline/timeout error; fixed duration alone is insufficient. Circuit breaker and fallback: explicit events or attributes; confirm configuration. Cascade: related ancestor and descendant errors, not proof of propagation. Pool saturation requires acquisition wait and utilization; slow dependency requires explicit threshold or baseline. Partial business completion requires known terminal contract. Label every candidate and verification step; absence of evidence is not absence of pattern.
+
+For payment or other side effects, verify idempotency keys, reconciliation and outcome before recommending retries. Periodic errors do not establish retry storms. Circuit breaker and fallback remain evidence-dependent.
