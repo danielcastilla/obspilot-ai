@@ -23,5 +23,19 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(r["services"]["edges"], [])
         self.assertEqual(r["flows"]["uncorrelated_events"], 2)
 
+    def test_timezone_and_order(self):
+        rows = [{"timestamp":"2026-01-01T02:00:02+02:00","trace_id":"a","milestone":"end"},{"timestamp":"2026-01-01T00:00:01Z","trace_id":"a","milestone":"start"}]
+        result = analyze(map(json.dumps, rows))
+        self.assertEqual(result["flows"]["variants"][0]["milestones"], ["start","end"])
+    def test_duplicate_milestones(self):
+        e = {"timestamp":"2026-01-01T00:00:00Z","business_id":"a","event_id":"x","milestone":"start"}
+        result = analyze(map(json.dumps, [e,e]))
+        self.assertEqual(result["flows"]["variants"][0]["milestones"], ["start"])
+    def test_invalid_durations(self):
+        rows = [{"timestamp":"2026-01-01T00:00:00Z","duration_ms":v} for v in [-1,True,"12",0,10]]
+        result = analyze(map(json.dumps, rows))
+        self.assertEqual(result["event_durations"]["samples"], 2)
+        self.assertEqual(result["event_durations"]["p95_ms"], 10)
+
 if __name__ == "__main__":
     unittest.main()
