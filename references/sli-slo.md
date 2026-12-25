@@ -1,0 +1,2 @@
+# SLI and SLO design
+Define journey, eligible events, good events, measurement point, window and target. Availability SLI = good / eligible; latency SLI = requests within threshold / eligible. Exclude only documented categories. Error budget = eligible × (1-target); burn rate = bad fraction / (1-target). Handle zero traffic as undefined. Recommend multi-window burn-rate alerts calibrated to the SLO window and operational response time. Include owner, runbook, dashboard and data-quality checks. Distinguish SLO from contractual SLA.
