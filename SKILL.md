@@ -29,3 +29,6 @@ Load only relevant references for the task:
 - [Business flow](references/business-flow.md)
 - [Performance](references/performance.md)
 - [SLI/SLO](references/sli-slo.md)
+
+## Deterministic analysis
+When Python execution is available, run `python scripts/analyze.py <sanitized-jsonl-file>` from the skill root. Interpret the aggregate JSON output using relevant playbooks. Input requires ISO 8601 timestamps with timezone. Optional fields: service, business_id, trace_id, event_id, milestone, caller, callee, duration_ms. Report invalid lines and coverage. Durations are event-level, not end-to-end request latency. The pipeline does not infer causal edges or merge business and trace IDs. If execution is unavailable, state that and analyze supplied evidence manually.
