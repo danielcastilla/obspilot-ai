@@ -26,9 +26,9 @@ jobs:
           mkdir -p /tmp/package/obspilot-ai
           cp -r SKILL.md README.md references scripts examples /tmp/package/obspilot-ai/
           cd /tmp/package
-          zip -r "$GITHUB_WORKSPACE/obspilot-ai-v1.1.0.zip" obspilot-ai -x '*/__pycache__/*'
+          zip -r "$GITHUB_WORKSPACE/obspilot-ai-v1.2.0.zip" obspilot-ai -x '*/__pycache__/*'
       - run: |
-          if gh release view v1.1.0 >/dev/null 2>&1; then exit 0; fi
-          gh release create v1.1.0 obspilot-ai-v1.1.0.zip --target "$GITHUB_SHA" --title "ObsPilot AI v1.1.0" --notes "Advanced OTLP diagnostics, latency budgets, evidence, incident classification, resilience candidates and baseline comparison. No live connectors."
+          if gh release view v1.2.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.2.0 --prerelease obspilot-ai-v1.2.0.zip --target "$GITHUB_SHA" --title "ObsPilot AI v1.2.0" --notes "Temporal trends, cohorts, periodicity, silent degradation, evidence CSV and conditional optimization. No live connectors."
         env:
           GH_TOKEN: ${{ github.token }}
