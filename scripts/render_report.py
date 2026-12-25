@@ -15,6 +15,7 @@ def render(r):
     nodes=sorted({n for v in f["variants"] for n in v["milestones"]})
     edges=sorted({(a,b) for v in f["variants"] for a,b in zip(v["milestones"],v["milestones"][1:])})
     flow_graph=diagram(nodes,edges)
+    variants_json = json.dumps(f['variants'],indent=2).replace('`','\\u0060')
     return f"""# Observability report
 Valid events: {r['valid_events']}; invalid lines: {len(r['invalid_lines'])}.
 Correlated groups: {f['correlated_groups']}; uncorrelated events: {f['uncorrelated_events']}.
@@ -31,7 +32,7 @@ Correlated groups: {f['correlated_groups']}; uncorrelated events: {f['uncorrelat
 
 ## Observed variants
 ```json
-{json.dumps(f['variants'],indent=2).replace('`','\\u0060')}
+{variants_json}
 ```
 
 ## Event duration statistics
