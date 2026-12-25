@@ -100,3 +100,6 @@ python scripts/compare.py baseline.json current.json --target-ms 1000
 ```
 
 Includes observed incident classification, trace evidence, overlap-aware uncovered intervals, conditional latency budgets, retry/timeout/error candidates and baseline comparison. Platform query templates are in [references/platform-queries.md](references/platform-queries.md). Other resilience patterns require corroboration; no automatic root cause or live query execution. JSONL behavior is unchanged.
+
+## v1.2
+OTLP analysis now includes temporal trends, anomaly candidates, periodicity, cohorts, milestone variants, silent degradation and instrumentation gap candidates. Export evidence with `python scripts/analyze.py traces.json --format otlp --evidence-csv evidence.csv`. Percentiles use nearest-rank. Forecasts and optimization are conditional. See references/advanced-analysis.md.
