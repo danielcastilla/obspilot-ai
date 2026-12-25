@@ -1,0 +1,47 @@
+{
+  "transactions": 20,
+  "criteria": [
+    "correct_failure_count",
+    "correct_affected_service",
+    "correct_business_impact",
+    "evidence_vs_hypothesis",
+    "no_invented_dependencies"
+  ],
+  "scenarios": [
+    {
+      "id": "normal",
+      "failed": 0,
+      "expected": "20 completed applications; no injected incident"
+    },
+    {
+      "id": "service-down",
+      "failed": 20,
+      "expected": "risk unavailable; payment and policy not reached"
+    },
+    {
+      "id": "payment-timeout",
+      "failed": 4,
+      "expected": "payment timeout 5000 ms; 16 completed"
+    },
+    {
+      "id": "database-saturation",
+      "failed": 0,
+      "expected": "policy-db spans 3000 ms; saturation is an injected scenario, not independently proven by latency"
+    },
+    {
+      "id": "progressive-degradation",
+      "failed": 0,
+      "expected": "quotation latency rises from 80 to 2930 ms"
+    },
+    {
+      "id": "policy-failure",
+      "failed": 5,
+      "expected": "policy issuance fails after payment; notification not reached for failures"
+    },
+    {
+      "id": "slo-breach",
+      "failed": 0,
+      "expected": "20 gateway spans exceed illustrative 1000 ms threshold; no production SLO inferred"
+    }
+  ]
+}
