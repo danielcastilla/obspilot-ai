@@ -1,0 +1,2 @@
+# Incident classification
+Classify observed root errors and latency breaches independently: mixed, availability/error, performance, no observed technical breach, or insufficient evidence. Error status UNSET is unknown, not explicit success. A root error does not establish infrastructure outage. Assess business failures separately using configured terminal milestones; missing milestones are unknown, not failure. Report denominators, window and sampling.
