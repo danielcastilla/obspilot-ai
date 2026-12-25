@@ -1,0 +1,11 @@
+# Advanced analysis
+- Sort by root start timestamp; report sample size, slope in ms/min, first breach, recovery and step candidates. A slope is descriptive; extrapolate only conditionally, never promise an alert or future incident.
+- MAD anomalies require nonzero MAD; when zero report method unavailable and inspect distinct values and threshold breaches separately. Step candidates use the configured latency threshold as absolute delta.
+- Periodicity requires at least three equal request-index gaps between errors; verify elapsed time gaps separately. Irregular gaps do not prove randomness. Consecutive error runs are candidates for bursts, not retry storms.
+- Compare explicit OK, ERROR and unknown cohorts and observed milestone sequences. Report denominators, service span counts, percentile method nearest-rank and exact trace IDs. Compare business milestones, not assumed terminal outcomes.
+- Silent degradation means explicit OK root exceeding latency threshold, not necessarily absence of descendant errors.
+- Large uncovered intervals are instrumentation investigation candidates, not CPU time or proof of missing spans. Check asynchronous work, clock skew and sampling.
+- Optimization scenarios require disjoint sequential intervals and full transfer of savings; never add nested or overlapping durations. Report assumptions and validate experimentally.
+- Correlations use per-trace summed service durations, which can overlap; do not infer causation. For constant series correlation is undefined.
+- Include representative original trace/span pairs for each major finding and export full evidence where available. Do not expose secrets.
+- For resilience, distinguish explicit timeout markers, related errors and repeated sibling operations from confirmed retries, cascades or circuit breakers. Verify idempotency before payment retries.
