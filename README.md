@@ -87,7 +87,16 @@ python scripts/analyze.py insurance-traces.json --format otlp --output markdown 
 | policy-failure | 5 issuance failures |
 | slo-breach | All gateway spans exceed an illustrative 1000 ms latency objective |
 
-The simulator is deterministic and offline. It models latency and errors, not real infrastructure load. The illustrative SLO is not automatically evaluated by the CLI. Keep expected outcomes separate from telemetry when evaluating AI responses.
+The simulator is deterministic and offline. It models latency and errors, not real infrastructure load. The OTLP CLI evaluates a configurable latency threshold (default 1000 ms). Keep expected outcomes separate from telemetry when evaluating AI responses.
 
 ## Limitations
 OTLP support covers JSON trace exports only. No live connectors or arbitrary text log parser. Reports describe observed evidence; they do not prove root cause. Use sanitized telemetry.
+
+## v1.1 advanced OTLP diagnostics
+
+```bash
+python scripts/analyze.py traces.json --format otlp --gateway api-gateway --target-ms 1000
+python scripts/compare.py baseline.json current.json --target-ms 1000
+```
+
+Includes observed incident classification, trace evidence, overlap-aware uncovered intervals, conditional latency budgets, retry/timeout/error candidates and baseline comparison. Platform query templates are in [references/platform-queries.md](references/platform-queries.md). Other resilience patterns require corroboration; no automatic root cause or live query execution. JSONL behavior is unchanged.
