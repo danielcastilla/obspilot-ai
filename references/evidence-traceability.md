@@ -1,0 +1,2 @@
+# Evidence traceability
+For each finding cite evidence ID, source, trace/span IDs, metric, value, units, population and window. Use composite trace/span keys. Preserve raw timestamps and redact identifiers if sensitive. Separate direct observations, derived values and hypotheses. Deduplicate identical spans; flag conflicting duplicates and incomplete traces. Never fabricate evidence IDs or claim full coverage from a sample.
