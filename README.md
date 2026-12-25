@@ -61,5 +61,33 @@ python -m unittest discover -s tests -v
 
 See [GitHub Actions](https://github.com/danielcastilla/obspilot-ai/actions) for CI results.
 
+## Advanced insurance simulator
+
+Generate 100 insurance applications with payment timeouts:
+
+```bash
+python scripts/generate_insurance.py --scenario payment-timeout --transactions 100 > insurance.jsonl
+python scripts/analyze.py insurance.jsonl --output markdown > insurance-report.md
+```
+
+Generate and analyze an OTLP trace export:
+
+```bash
+python scripts/generate_insurance.py --scenario database-saturation --format otlp > insurance-traces.json
+python scripts/analyze.py insurance-traces.json --format otlp --output markdown > insurance-traces-report.md
+```
+
+| Scenario | Expected evidence (20 applications) |
+| --- | --- |
+| normal | 20 successful applications |
+| service-down | 20 risk service failures |
+| payment-timeout | 4 payment timeouts of 5000 ms |
+| database-saturation | 20 policy database spans of 3000 ms |
+| progressive-degradation | Increasing quotation latency |
+| policy-failure | 5 issuance failures |
+| slo-breach | All gateway spans exceed an illustrative 1000 ms latency objective |
+
+The simulator is deterministic and offline. It models latency and errors, not real infrastructure load. The illustrative SLO is not automatically evaluated by the CLI. Keep expected outcomes separate from telemetry when evaluating AI responses.
+
 ## Limitations
 OTLP support covers JSON trace exports only. No live connectors or arbitrary text log parser. Reports describe observed evidence; they do not prove root cause. Use sanitized telemetry.
