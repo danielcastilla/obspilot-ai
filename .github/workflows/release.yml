@@ -1,0 +1,22 @@
+name: Package release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: |
+          mkdir -p /tmp/package/obspilot-ai
+          cp -r SKILL.md README.md references scripts examples /tmp/package/obspilot-ai/
+          cd /tmp/package
+          zip -r "$GITHUB_WORKSPACE/obspilot-ai-v1.0.0.zip" obspilot-ai -x '*/__pycache__/*'
+      - run: gh release create v1.0.0 obspilot-ai-v1.0.0.zip --target "$GITHUB_SHA" --title "ObsPilot AI v1.0.0" --notes "Offline JSONL and OTLP trace analysis. No live connectors."
+        env:
+          GH_TOKEN: ${{ github.token }}
