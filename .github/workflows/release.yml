@@ -16,12 +16,19 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
       - run: |
+          python scripts/generate_insurance.py --scenario service-down --format otlp > /tmp/down.json
+          python scripts/generate_insurance.py --scenario database-saturation --format otlp > /tmp/slow.json
+          python scripts/analyze.py /tmp/down.json --format otlp > /tmp/down-result.json
+          python scripts/analyze.py /tmp/slow.json --format otlp > /tmp/slow-result.json
+          python scripts/compare.py /tmp/down.json /tmp/slow.json > /tmp/compare.json
+          python -c "import json; a=json.load(open('/tmp/down-result.json'))['diagnostics']; b=json.load(open('/tmp/slow-result.json'))['diagnostics']; assert a['classification']=='availability_error' and a['error_count']==20; assert b['classification']=='performance' and b['breach_count']==20; assert all(x['max_candidate_ms']==480 for x in b['latency_budget'] if x['service']=='policy-db'); assert any(x['service']=='policy-db' for x in b['latency_budget'])"
+      - run: |
           mkdir -p /tmp/package/obspilot-ai
           cp -r SKILL.md README.md references scripts examples /tmp/package/obspilot-ai/
           cd /tmp/package
-          zip -r "$GITHUB_WORKSPACE/obspilot-ai-v1.0.0.zip" obspilot-ai -x '*/__pycache__/*'
+          zip -r "$GITHUB_WORKSPACE/obspilot-ai-v1.1.0.zip" obspilot-ai -x '*/__pycache__/*'
       - run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then exit 0; fi
-          gh release create v1.0.0 obspilot-ai-v1.0.0.zip --target "$GITHUB_SHA" --title "ObsPilot AI v1.0.0" --notes "Offline JSONL and OTLP trace analysis. No live connectors."
+          if gh release view v1.1.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.1.0 obspilot-ai-v1.1.0.zip --target "$GITHUB_SHA" --title "ObsPilot AI v1.1.0" --notes "Advanced OTLP diagnostics, latency budgets, evidence, incident classification, resilience candidates and baseline comparison. No live connectors."
         env:
           GH_TOKEN: ${{ github.token }}
