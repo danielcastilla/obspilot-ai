@@ -44,3 +44,6 @@ For OTLP run the analyzer with explicit `--gateway` and `--target-ms`. Interpret
 - [baseline-comparison](references/baseline-comparison.md)
 - [platform-queries](references/platform-queries.md)
 Report business outcome separately from technical classification. Verify overlap and causal constraints before claiming optimization savings. Include query templates only when relevant and label unverified syntax.
+
+## v1.2 temporal and cohort analysis
+Use advanced diagnostics for slopes, periodic candidates, cohorts and silent degradation. Report nearest-rank percentiles consistently (median is separate). Cite exact traceId/spanId for every major finding and provide evidence CSV when possible. Never infer a causal critical path from overlapping spans. See [advanced analysis](references/advanced-analysis.md). If scripts cannot run, disclose manual analysis.
