@@ -1,6 +1,9 @@
 name: Package release
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
 permissions:
   contents: write
 jobs:
@@ -17,6 +20,8 @@ jobs:
           cp -r SKILL.md README.md references scripts examples /tmp/package/obspilot-ai/
           cd /tmp/package
           zip -r "$GITHUB_WORKSPACE/obspilot-ai-v1.0.0.zip" obspilot-ai -x '*/__pycache__/*'
-      - run: gh release create v1.0.0 obspilot-ai-v1.0.0.zip --target "$GITHUB_SHA" --title "ObsPilot AI v1.0.0" --notes "Offline JSONL and OTLP trace analysis. No live connectors."
+      - run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.0.0 obspilot-ai-v1.0.0.zip --target "$GITHUB_SHA" --title "ObsPilot AI v1.0.0" --notes "Offline JSONL and OTLP trace analysis. No live connectors."
         env:
           GH_TOKEN: ${{ github.token }}
