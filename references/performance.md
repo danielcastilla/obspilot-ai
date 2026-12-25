@@ -1,0 +1,2 @@
+# Performance analysis
+Define workload, baseline and user-facing latency objective. Apply RED and USE methods. Compare throughput, error fraction, p50/p95/p99 and saturation across equivalent cohorts. Do not average percentiles or sum parallel span durations. Inspect critical path, queue wait, database locks, connection pools, GC and downstream calls. Distinguish correlation from bottleneck confirmation. Recommend controlled load tests and read-only measurements; specify expected signal for each hypothesis.
