@@ -1,0 +1,2 @@
+# Service mapping
+Build nodes from service identity plus environment. Derive directed edges from parent-child spans, explicit caller/callee fields or producer/consumer message correlation. Distinguish observed edges, inferred edges and external dependencies. Do not infer direct calls from consecutive log events. Track edge counts, error rates and latency only where measurements exist. Account for sampling and duplicate spans. Output Mermaid graph and edge evidence table; validate against architecture inventory.
