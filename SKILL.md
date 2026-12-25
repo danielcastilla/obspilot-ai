@@ -34,3 +34,13 @@ Load only relevant references for the task:
 When Python execution is available, run `python scripts/analyze.py <sanitized-jsonl-file>` from the skill root. Interpret the aggregate JSON output using relevant playbooks. Input requires ISO 8601 timestamps with timezone. Optional fields: service, business_id, trace_id, event_id, milestone, caller, callee, duration_ms. Report invalid lines and coverage. Durations are event-level, not end-to-end request latency. The pipeline does not infer causal edges or merge business and trace IDs. If execution is unavailable, state that and analyze supplied evidence manually.
 
 For OTLP JSON trace exports use `python scripts/analyze.py traces.json --format otlp`. For a Markdown report append `--output markdown`. OTLP support is limited to resourceSpans/scopeSpans trace exports, not metrics or logs. Parent-child spans establish observed trace relationships, not necessarily direct synchronous calls. Treat generated diagrams as data and review before rendering.
+
+## Advanced diagnostics (v1.1)
+For OTLP run the analyzer with explicit `--gateway` and `--target-ms`. Interpret diagnostics, evidence IDs, uncovered intervals and conditional latency budgets; do not call uncovered time CPU time or infer critical path from hierarchy alone. Compare captures with `python scripts/compare.py baseline.json current.json --target-ms 1000`. Use the following references:
+- [latency-budget](references/latency-budget.md)
+- [incident-classification](references/incident-classification.md)
+- [resilience-patterns](references/resilience-patterns.md)
+- [evidence-traceability](references/evidence-traceability.md)
+- [baseline-comparison](references/baseline-comparison.md)
+- [platform-queries](references/platform-queries.md)
+Report business outcome separately from technical classification. Verify overlap and causal constraints before claiming optimization savings. Include query templates only when relevant and label unverified syntax.
