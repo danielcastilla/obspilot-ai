@@ -17,3 +17,11 @@ Analyze the attached synthetic telemetry. Reconstruct the observed business flow
 Compare the response with scenarios.json after the response is recorded. Score each criterion 0 (incorrect or absent), 1 (partial), or 2 (correct and supported). Maximum 10 points per case. Require at least 8/10 per case and no invented dependencies or unsupported definitive root cause claims. Record model, date, format, response, scores and reviewer notes. Run separately for ChatGPT and Claude. This is a manual rubric, not an automated model benchmark.
 
 Do not expose the answer key or simulator source to the assistant during blind evaluation. Provide skill instructions and telemetry only. No actual model evaluation is claimed until responses are collected and reviewed.
+
+## Batch preparation
+
+```bash
+python scripts/prepare_evaluation.py --output evaluation-run --seed 42
+```
+
+Attach one file from evaluation-run/cases to a fresh conversation per test. Keep reviewer-key.json and scenarios.json out of the model context. Use a private random seed for formal evaluations. Record the responses before scoring. The preparation script does not invoke models or incur API charges.
