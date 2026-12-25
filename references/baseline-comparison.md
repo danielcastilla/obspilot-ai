@@ -1,0 +1,2 @@
+# Baseline comparison
+Compare equivalent environments, routes, sampling and load; report sample sizes and windows. Compare p50/p95/p99, root error and breach rates, dependency additions/removals and dominant intervals. Report absolute and relative changes; zero baseline has undefined relative change. Missing services are not zero latency. Do not label baseline healthy without evidence or infer causality from changes.
