@@ -73,7 +73,8 @@ def inspect(data, gateway='api-gateway', target=1000):
         root=candidates[0]; a,b=root['start'],root['end']; d=(b-a)/1e6
         err=root['status'] in (2,'STATUS_CODE_ERROR')
         ok=root['status'] in (1,'STATUS_CODE_OK')
-        roots.append(dict(trace_id=t,span_id=root['span_id'],duration_ms=d,error=err,explicit_ok=ok,breach=d>target))
+        milestones = [a['value'].get('stringValue') for s in sorted(spans.values(),key=lambda x:(x['start'],x['span_id'])) for a in s['attributes'] if a['key']=='business.milestone' and a['value'].get('stringValue')]
+        roots.append(dict(start_ns=a,milestones=milestones,trace_id=t,span_id=root['span_id'],duration_ms=d,error=err,explicit_ok=ok,breach=d>target))
         for s in spans.values():
             if s is root or s['start']<a or s['end']>b: continue
             seen=set(); parent=s['parent']
