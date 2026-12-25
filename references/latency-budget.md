@@ -1,0 +1,2 @@
+# Latency budget
+Use explicit gateway service and threshold. For each trace calculate root duration minus candidate interval, and maximum candidate duration = threshold minus remaining time. Negative budget means optimizing candidate alone cannot suffice. Counterfactual assumes all savings transfer to root, no other changes; overlapping/asynchronous work can invalidate it. Report required reduction and never present estimates as measured outcomes.
