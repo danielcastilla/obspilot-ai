@@ -37,5 +37,20 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(result["event_durations"]["samples"], 2)
         self.assertEqual(result["event_durations"]["p95_ms"], 10)
 
+    def test_otlp(self):
+        from otel import convert
+        def resource(service, span):
+            return {"resource":{"attributes":[{"key":"service.name","value":{"stringValue":service}}]},"scopeSpans":[{"spans":[span]}]}
+        base={"traceId":"abc","startTimeUnixNano":"1000000000","endTimeUnixNano":"1100000000"}
+        payload={"resourceSpans":[resource("a",{**base,"spanId":"1"}),resource("b",{**base,"spanId":"2","parentSpanId":"1"})]}
+        result=analyze(map(json.dumps,convert(payload)))
+        self.assertEqual(result["services"]["edges"], [{"caller":"a","callee":"b","observations":1}])
+        self.assertEqual(result["event_durations"]["p95_ms"],100)
+    def test_markdown(self):
+        from render_report import render
+        report=render(analyze(json.dumps(e) for e in generate()))
+        self.assertIn("flowchart LR",report)
+        self.assertIn("temporal, not causal",report)
+
 if __name__ == "__main__":
     unittest.main()
