@@ -47,3 +47,12 @@ Report business outcome separately from technical classification. Verify overlap
 
 ## v1.2 temporal and cohort analysis
 Use advanced diagnostics for slopes, periodic candidates, cohorts and silent degradation. Report nearest-rank percentiles consistently (median is separate). Cite exact traceId/spanId for every major finding and provide evidence CSV when possible. Never infer a causal critical path from overlapping spans. See [advanced analysis](references/advanced-analysis.md). If scripts cannot run, disclose manual analysis.
+
+## Candidate report acceptance contract
+- For every observed business milestone report reached, explicitly failed, not observed and unknown terminal outcome separately. Missing downstream spans are not proof of permanent failure. Include a state matrix by cohort, especially paid/issued/notified; compensation and idempotency are recommendations, not observed mechanisms.
+- A periodic error candidate requires at least three equal request-index gaps strictly greater than one. Consecutive failures are persistent, not periodic under this criterion. Constant request cadence cannot distinguish time-based from count-based triggers.
+- Prefer the official analyzer when supplied. Declare official, custom-code or manual mode; never claim execution without it. Keep assisted and unassisted benchmark results separate.
+- Export a plain Markdown report file and two original fenced Mermaid blocks (business sequence and observed dependencies). Do not substitute rendered CSS or interactive widgets for source. If file creation is unavailable, supply literal fenced source and disclose the limitation.
+- Put exact traceId (32 hex characters) and spanId (16 hex characters) in a static evidence table, one pair per row; link major findings to evidence labels. Never emit unresolved template variables, guessed IDs or truncated IDs. Verify pairs against input before delivery; disclose unavailable evidence.
+- When possible export UTF-8 evidence.csv with columns trace_id,span_id,service,start_time_unix_nano,end_time_unix_nano,status,milestone,error_code, one row per observed span. Preserve source values; leave missing optional fields blank. Do not claim a file exists unless created.
+- Before delivery check identifiers, CSV coverage and Mermaid source. State which checks actually ran; syntax validation is not semantic validation.
