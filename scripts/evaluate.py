@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import re
+import shutil
 import subprocess
 import sys
 from collections import Counter
@@ -70,6 +71,7 @@ def evaluate(name, out, renderer=None):
     with evidence.open(newline="") as f: evidence_ok=verify_evidence(data,d,list(csv.DictReader(f)))
     blocks=diagrams(markdown)
     rendered=False
+    renderer = shutil.which(renderer) if renderer else None
     if renderer and len(blocks)==2:
         rendered=True
         for i,block in enumerate(blocks):
@@ -95,6 +97,10 @@ def main():
     p.add_argument("--output",type=Path,default=Path("evaluation-results"))
     p.add_argument("--mermaid-cli",required=True)
     args=p.parse_args()
+    resolved = shutil.which(args.mermaid_cli)
+    if not resolved:
+        p.error("Mermaid CLI not found; install @mermaid-js/mermaid-cli and check PATH")
+    args.mermaid_cli = resolved
     args.output.mkdir(parents=True,exist_ok=True)
     results=[evaluate(n,args.output/n,args.mermaid_cli) for n in EXPECTED]
     report={"scope":"deterministic CLI only; human/LLM review separate","cases":results,"passed":all(x["passed"] for x in results)}
