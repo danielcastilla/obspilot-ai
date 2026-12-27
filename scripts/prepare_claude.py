@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROMPT = "Actúa como ObsPilot AI siguiendo exclusivamente SKILL.md y las referencias adjuntas. Analiza el único JSON OTLP adjunto. Usa un objetivo ilustrativo de 1000 ms para api-gateway. Reconstruye flujo e hitos, dependencias observadas, incidencias, impacto técnico y de negocio, percentiles nearest-rank, cohortes, tendencias, periodicidad y degradación silenciosa cuando proceda. Distingue evidencias de hipótesis y expresa incertidumbre. Incluye traceId/spanId exactos, dos diagramas Mermaid (flujo y dependencias), limitaciones y acciones priorizadas. No consultes Internet, repositorios, simulador, otros casos ni claves de evaluación. Si no puedes ejecutar herramientas, declara el método y no afirmes haberlas ejecutado."
 WEIGHTS = {"business_flow":15,"dependencies":10,"incident":20,"impact":15,"latency":15,"hypotheses":10,"traceability":10,"mermaid":5}
 
-def build(output, seed=None):
+def build(output, seed=None, assisted=False):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -26,7 +26,11 @@ def build(output, seed=None):
             for p in sorted((ROOT/"references").rglob("*")):
                 if p.is_file():
                     z.write(p,"skill/"+p.relative_to(ROOT).as_posix())
-            z.writestr("PROMPT.txt",PROMPT)
+            if assisted:
+                for name in ("analyze.py","advanced.py","parse_logs.py","discover_services.py","discover_flows.py","analyze_metrics.py","otel.py","render_report.py","diagnostics.py"):
+                    z.write(ROOT/"scripts"/name,"skill/scripts/"+name)
+            z.writestr("PROMPT.txt",PROMPT + (" Modalidad asistida: puedes ejecutar los scripts oficiales adjuntos." if assisted else " Modalidad no asistida: no se incluyen scripts oficiales.") + " Entrega Markdown literal, dos bloques Mermaid originales y CSV conforme a SKILL.md.")
+            z.writestr("MODE.txt","assisted" if assisted else "unassisted")
         with ZipFile(output/"reviewer-private.zip","w",ZIP_DEFLATED) as z:
             z.write(tmp/"reviewer-key.json","reviewer-key.json")
             z.write(ROOT/"evaluations/scenarios.json","scenarios.json")
@@ -44,5 +48,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",default="claude-validation")
     p.add_argument("--seed",type=int)
+    p.add_argument("--assisted",action="store_true")
     a=p.parse_args()
-    build(a.output,a.seed)
+    build(a.output,a.seed,a.assisted)
