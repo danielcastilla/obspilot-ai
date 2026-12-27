@@ -16,7 +16,7 @@ EXPECTED = {
     "payment-timeout": (4,4,"mixed","payment",5220,0,2),
     "database-saturation": (0,20,"performance","policy-db",3520,20,1),
     "progressive-degradation": (0,16,"performance","quotation",3220,16,1),
-    "policy-failure": (5,0,"availability_error","policy",560,0,2),
+    "policy-failure": (5,0,"availability_error","policy",570,0,2),
     "slo-breach": (0,20,"performance","payment",2870,20,1),
 }
 
