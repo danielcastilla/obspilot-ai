@@ -103,3 +103,7 @@ Includes observed incident classification, trace evidence, overlap-aware uncover
 
 ## v1.2
 OTLP analysis now includes temporal trends, anomaly candidates, periodicity, cohorts, milestone variants, silent degradation and instrumentation gap candidates. Export evidence with `python scripts/analyze.py traces.json --format otlp --evidence-csv evidence.csv`. Percentiles use nearest-rank. Forecasts and optimization are conditional. See references/advanced-analysis.md.
+
+## Automated evaluation (v1.2.0 RC)
+
+See [automated evaluation](evaluations/AUTOMATED.md) for the seven-scenario CLI regression suite, Mermaid rendering, evidence checks and CI artifacts. This does not replace independent blind model evaluation.
